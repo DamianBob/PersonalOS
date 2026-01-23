@@ -1,0 +1,33 @@
+# Claude Code Workspace Configuration
+# This file ensures CLAUDE.md is always loaded as the primary system prompt
+
+[system]
+# Primary instruction files (loaded in order)
+instructions = ["CLAUDE.md", "AGENTS.md", "GEMINI.md"]
+priority = "critical"
+
+[behavior]
+# Enforce 3-layer architecture
+architecture = "3-layer"
+layer1_directory = "directives/"
+layer2_role = "orchestration"
+layer3_directory = "execution/"
+
+# Auto-invoke sub-agents
+auto_reviewer = true
+auto_documenter = false  # Only after self-annealing
+
+[directories]
+# Deliverables should NOT be created here
+no_deliverables_in_root = true
+temp_directory = ".tmp/"
+changelog_directory = "Changelog/"
+
+[validation]
+# Require directive frontmatter
+require_directive_frontmatter = true
+require_changelog_entry = true
+
+[logging]
+# Track all agent invocations
+log_subagent_calls = true

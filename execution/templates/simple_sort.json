@@ -1,0 +1,23 @@
+{
+  "version": "1.0",
+  "metadata": {
+    "name": "Simple Sort by Company",
+    "description": "Just sort the sheet by Company Name"
+  },
+  "sheet_config": {
+    "create_backup": true,
+    "backup_suffix": "_backup_{timestamp}"
+  },
+  "operations": [
+    {
+      "type": "sort",
+      "order": 1,
+      "description": "Sort by Company Name ascending",
+      "config": {
+        "columns": [
+          {"column": "Company Name", "ascending": true}
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "version": "1.0",
+  "metadata": {
+    "name": "Clean Simptom 3 Sheet",
+    "description": "Test organization on Simptom 3 sheet - remove empty emails, keep only Founders"
+  },
+  "sheet_config": {
+    "create_backup": true,
+    "backup_suffix": "_backup_{timestamp}"
+  },
+  "operations": [
+    {
+      "type": "delete",
+      "order": 1,
+      "description": "Remove rows with empty email",
+      "config": {
+        "conditions": [
+          {"column": "email", "operator": "is_empty", "value": null}
+        ],
+        "logic": "AND"
+      }
+    },
+    {
+      "type": "delete",
+      "order": 2,
+      "description": "Keep only Founders/Owners/CEOs",
+      "config": {
+        "conditions": [
+          {
+            "column": "job title",
+            "operator": "not_contains_any",
+            "value": ["Founder", "Owner", "CEO", "Co-Founder", "Chief Executive"]
+          }
+        ],
+        "logic": "AND"
+      }
+    },
+    {
+      "type": "sort",
+      "order": 3,
+      "description": "Sort by company name ascending",
+      "config": {
+        "columns": [
+          {"column": "company", "ascending": true}
+        ]
+      }
+    }
+  ]
+}

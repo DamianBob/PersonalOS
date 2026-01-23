@@ -1,0 +1,37 @@
+{
+  "version": "1.0",
+  "metadata": {
+    "name": "Filter Incomplete Leads",
+    "description": "Archive leads with missing email or company info to 'Archive' tab"
+  },
+  "sheet_config": {
+    "create_backup": true,
+    "backup_suffix": "_backup_{timestamp}"
+  },
+  "operations": [
+    {
+      "type": "filter",
+      "order": 1,
+      "description": "Archive rows with empty email OR empty company",
+      "config": {
+        "conditions": [
+          {"column": "email", "operator": "is_empty", "value": null},
+          {"column": "company", "operator": "is_empty", "value": null}
+        ],
+        "logic": "OR",
+        "archive_worksheet": "Archive",
+        "create_if_missing": true
+      }
+    },
+    {
+      "type": "sort",
+      "order": 2,
+      "description": "Sort remaining valid leads by company name",
+      "config": {
+        "columns": [
+          {"column": "company", "ascending": true}
+        ]
+      }
+    }
+  ]
+}

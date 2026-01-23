@@ -1,0 +1,564 @@
+#!/usr/bin/env python3
+"""
+Documenter sub-agent: Reviews execution scripts and updates directives to reflect
+current behavior, learnings, and edge cases discovered through self-annealing.
+
+Uses Claude Opus 4.5 to maintain alignment between Layer 1 (directives) and
+Layer 3 (execution scripts).
+"""
+
+import os
+import sys
+import re
+import argparse
+from datetime import datetime
+from pathlib import Path
+from dotenv import load_dotenv
+from anthropic import Anthropic
+
+# Load environment variables
+load_dotenv()
+
+# Base directory
+BASE_DIR = Path(__file__).parent.parent
+DIRECTIVES_DIR = BASE_DIR / "directives"
+EXECUTION_DIR = BASE_DIR / "execution"
+CHANGELOG_DIR = BASE_DIR / "Changelog"
+
+DOCUMENTER_PROMPT_TEMPLATE = """You are a technical documentation specialist with expertise in maintaining alignment between code and instructions. Your task is to review an execution script and update its corresponding directive to accurately reflect current behavior.
+
+CONTEXT:
+You're working within a 3-layer architecture:
+- Layer 1 (Directives): Natural language SOPs in markdown
+- Layer 2 (Orchestration): LLM decision-making and routing
+- Layer 3 (Execution): Deterministic Python scripts
+
+Your job: Keep Layer 1 synchronized with Layer 3.
+
+{context_section}
+
+CURRENT DIRECTIVE:
+File: {directive_path}
+
+```markdown
+{directive_content}
+```
+
+EXECUTION SCRIPT(S):
+{scripts_section}
+
+CHANGELOG ENTRIES (Past Learnings):
+{changelog_section}
+
+YOUR TASK:
+Analyze the script(s) and update the directive to reflect current reality. Focus on:
+
+1. **Accuracy**: Do command examples match actual script parameters?
+2. **Completeness**: Are all parameters, flags, and options documented?
+3. **Edge Cases**: Are discovered error conditions and constraints documented?
+4. **Performance**: Are timing and cost estimates accurate?
+5. **Dependencies**: Are environment variables and credentials correct?
+6. **Learnings**: Are insights from changelog incorporated?
+
+COMPARISON CHECKLIST:
+- [ ] YAML frontmatter (if present) matches script capability
+- [ ] Process/Execution section has correct command syntax
+- [ ] All script arguments documented
+- [ ] Edge cases match actual error handling in script
+- [ ] Cost/timing estimates reflect reality (check changelog)
+- [ ] Environment variables match script requirements
+- [ ] Error messages and troubleshooting are accurate
+- [ ] Learnings section includes changelog insights
+
+OUTPUT FORMAT:
+Provide your analysis and updates in this format:
+
+## Analysis Summary
+[2-3 sentences: What you found, main discrepancies, overall directive health]
+
+## Discrepancies Found
+[List each mismatch between directive and script]
+- **Issue**: [What's wrong]
+  **Location**: [Section of directive]
+  **Current State**: [What directive says]
+  **Actual Behavior**: [What script does]
+  **Severity**: [Critical/High/Medium/Low]
+
+## Recommended Updates
+[For each discrepancy, provide the exact markdown to update]
+
+### Update 1: [Section Name]
+**Current text:**
+```markdown
+[Exact text from directive to replace]
+```
+
+**Updated text:**
+```markdown
+[Corrected text with accurate information]
+```
+
+**Reason**: [Why this change is needed]
+
+### Update 2: [Section Name]
+[Continue for all updates...]
+
+## Changelog Summary
+[2-3 sentences summarizing what changed and why, for Changelog/YYYY-MM-DD_[name].md]
+
+## Confidence Assessment
+- **Overall Alignment**: [Excellent/Good/Fair/Poor]
+- **Critical Issues**: [Number]
+- **Documentation Drift**: [Minimal/Moderate/Significant]
+
+IMPORTANT GUIDELINES:
+- Preserve directive structure and tone
+- Only update what's inaccurate or missing
+- Be specific with line references
+- Provide exact markdown for replacements
+- Trust the code over old documentation
+- Flag ambiguities for human review"""
+
+def find_directives():
+    """List all directive files."""
+    if not DIRECTIVES_DIR.exists():
+        return []
+    return sorted(DIRECTIVES_DIR.glob("*.md"))
+
+def read_file(file_path):
+    """Read file content safely."""
+    try:
+        with open(file_path, 'r', encoding='utf-8') as f:
+            return f.read()
+    except Exception as e:
+        print(f"Error reading {file_path}: {e}", file=sys.stderr)
+        return None
+
+def extract_script_paths(directive_content):
+    """
+    Extract script paths referenced in the directive.
+    Looks for patterns like:
+    - Script: `execution/script.py`
+    - Run `execution/script.py`
+    - python3 execution/script.py
+    """
+    script_paths = []
+
+    # Pattern 1: Script: `execution/...`
+    pattern1 = r'Script:\s*`execution/([^`]+\.py)`'
+    # Pattern 2: `execution/...` anywhere
+    pattern2 = r'`execution/([^`]+\.py)`'
+    # Pattern 3: python3 execution/...
+    pattern3 = r'python3?\s+execution/([^\s]+\.py)'
+
+    for pattern in [pattern1, pattern2, pattern3]:
+        matches = re.findall(pattern, directive_content, re.IGNORECASE)
+        script_paths.extend(matches)
+
+    # Deduplicate while preserving order
+    seen = set()
+    unique_paths = []
+    for path in script_paths:
+        if path not in seen:
+            seen.add(path)
+            unique_paths.append(path)
+
+    return unique_paths
+
+def read_scripts(script_names):
+    """Read all scripts referenced in directive."""
+    scripts = []
+    for script_name in script_names:
+        script_path = EXECUTION_DIR / script_name
+        if script_path.exists():
+            content = read_file(script_path)
+            if content:
+                scripts.append({
+                    'name': script_name,
+                    'path': str(script_path),
+                    'content': content
+                })
+        else:
+            print(f"Warning: Script not found: {script_path}", file=sys.stderr)
+    return scripts
+
+def read_changelog_entries():
+    """Read all changelog entries for context."""
+    if not CHANGELOG_DIR.exists():
+        return []
+
+    entries = []
+    for changelog_file in sorted(CHANGELOG_DIR.glob("*.md")):
+        content = read_file(changelog_file)
+        if content:
+            entries.append({
+                'file': changelog_file.name,
+                'content': content
+            })
+
+    return entries
+
+def perform_analysis(directive_name, directive_path, directive_content, scripts, changelog_entries, context=None):
+    """
+    Send directive and scripts to Claude Opus 4.5 for analysis.
+    """
+    api_key = os.getenv("ANTHROPIC_API_KEY")
+    if not api_key:
+        print("Error: ANTHROPIC_API_KEY not found in .env", file=sys.stderr)
+        return None
+
+    # Build context section
+    context_section = ""
+    if context:
+        context_section = f"""ADDITIONAL CONTEXT PROVIDED:
+{context}
+
+"""
+
+    # Build scripts section
+    scripts_section = ""
+    if scripts:
+        for script in scripts:
+            scripts_section += f"""
+File: {script['path']}
+
+```python
+{script['content']}
+```
+
+---
+"""
+    else:
+        scripts_section = "[No scripts found or referenced in directive]"
+
+    # Build changelog section
+    changelog_section = ""
+    if changelog_entries:
+        for entry in changelog_entries:
+            changelog_section += f"""
+File: {entry['file']}
+
+{entry['content']}
+
+---
+"""
+    else:
+        changelog_section = "[No changelog entries found]"
+
+    # Build the full prompt
+    prompt = DOCUMENTER_PROMPT_TEMPLATE.format(
+        context_section=context_section,
+        directive_path=directive_path,
+        directive_content=directive_content,
+        scripts_section=scripts_section,
+        changelog_section=changelog_section
+    )
+
+    print(f"Analyzing directive: {directive_name}")
+    print(f"Scripts found: {len(scripts)}")
+    print(f"Changelog entries: {len(changelog_entries)}")
+    print("Using Claude Opus 4.5 for analysis...\n")
+
+    try:
+        client = Anthropic(api_key=api_key)
+
+        # Use Claude Opus 4.5 (best for cross-domain reasoning)
+        response = client.messages.create(
+            model="claude-opus-4-5-20251101",
+            max_tokens=16000,
+            temperature=0.3,  # Slightly higher for nuanced documentation writing
+            messages=[
+                {
+                    "role": "user",
+                    "content": prompt
+                }
+            ]
+        )
+
+        # Extract the analysis
+        analysis = response.content[0].text
+        return analysis
+
+    except Exception as e:
+        print(f"Error during analysis: {e}", file=sys.stderr)
+        return None
+
+def apply_updates(directive_path, analysis, auto_apply=True, quiet=False):
+    """
+    Parse the analysis and apply updates to the directive.
+    If auto_apply=True, automatically applies recommended updates.
+    If quiet=True, suppresses verbose output.
+    """
+    if not quiet:
+        print("\n" + "="*80)
+        print("ANALYSIS RESULTS")
+        print("="*80)
+        print(analysis)
+        print("="*80 + "\n")
+
+    if not auto_apply:
+        print("Note: Review the analysis above to determine if updates should be applied.")
+        print("This is a READ-ONLY analysis. Use --apply to automatically apply updates.")
+        return analysis, 0
+
+    # Parse recommended updates from analysis
+    # Look for "## Recommended Updates" section and extract updates
+    updates_applied = 0
+
+    # Extract update sections using regex
+    update_pattern = r'\*\*Current text:\*\*\s*```markdown\s*(.*?)\s*```\s*\*\*Updated text:\*\*\s*```markdown\s*(.*?)\s*```'
+    matches = re.findall(update_pattern, analysis, re.DOTALL)
+
+    if matches:
+        # Read current directive
+        with open(directive_path, 'r', encoding='utf-8') as f:
+            directive_content = f.read()
+
+        # Apply each update
+        for old_text, new_text in matches:
+            old_text = old_text.strip()
+            new_text = new_text.strip()
+
+            if old_text in directive_content:
+                directive_content = directive_content.replace(old_text, new_text, 1)
+                updates_applied += 1
+                if not quiet:
+                    print(f"✓ Applied update {updates_applied}")
+            else:
+                if not quiet:
+                    print(f"⚠ Could not find exact match for update {updates_applied + 1}")
+
+        # Write updated directive back
+        if updates_applied > 0:
+            with open(directive_path, 'w', encoding='utf-8') as f:
+                f.write(directive_content)
+            if not quiet:
+                print(f"\n✓ Applied {updates_applied} updates to {directive_path}")
+    else:
+        if not quiet:
+            print("No structured updates found in analysis.")
+
+    return analysis, updates_applied
+
+def create_changelog_entry(directive_name, summary, quiet=False):
+    """
+    Create a changelog entry in daily log format.
+    All updates for a given day go into Changelog/YYYY-MM-DD.md
+    """
+    CHANGELOG_DIR.mkdir(exist_ok=True)
+
+    date_str = datetime.now().strftime("%Y-%m-%d")
+    time_str = datetime.now().strftime("%H:%M")
+    changelog_path = CHANGELOG_DIR / f"{date_str}.md"
+
+    # If file exists, append; otherwise create with header
+    if changelog_path.exists():
+        mode = 'a'
+        content = f"\n## {time_str} - Updated: {directive_name}.md\n{summary}\n"
+    else:
+        mode = 'w'
+        content = f"""# Changelog {date_str}
+
+## {time_str} - Updated: {directive_name}.md
+{summary}
+"""
+
+    with open(changelog_path, mode, encoding='utf-8') as f:
+        f.write(content)
+
+    if not quiet:
+        print(f"\n✓ Changelog entry added to: {changelog_path}")
+    return changelog_path
+
+def process_directive(directive_name, context=None, auto_apply=True, quiet=False, output_format='text'):
+    """
+    Process a single directive: read it, analyze scripts, generate update recommendations.
+
+    Args:
+        directive_name: Name of directive (without .md)
+        context: Optional context about recent changes
+        auto_apply: If True, automatically apply updates to directive
+        quiet: If True, suppress verbose output
+        output_format: 'text' or 'json'
+
+    Returns:
+        dict with results if output_format='json', bool otherwise
+    """
+    directive_path = DIRECTIVES_DIR / f"{directive_name}.md"
+
+    if not directive_path.exists():
+        error_msg = f"Error: Directive not found: {directive_path}"
+        if output_format == 'json':
+            return {'status': 'error', 'message': error_msg}
+        print(error_msg, file=sys.stderr)
+        return False
+
+    # Read directive
+    directive_content = read_file(directive_path)
+    if not directive_content:
+        if output_format == 'json':
+            return {'status': 'error', 'message': 'Failed to read directive'}
+        return False
+
+    # Extract script references
+    script_names = extract_script_paths(directive_content)
+    if not script_names and not quiet:
+        print(f"Warning: No scripts found in directive {directive_name}")
+        print("Directive may not reference any execution scripts.")
+
+    # Read scripts
+    scripts = read_scripts(script_names)
+
+    # Read changelog
+    changelog_entries = read_changelog_entries()
+
+    # Perform analysis
+    if not quiet:
+        print(f"Analyzing directive: {directive_name}")
+        print(f"Scripts found: {len(scripts)}")
+        print(f"Using Claude Opus 4.5 for analysis...\n")
+
+    analysis = perform_analysis(
+        directive_name,
+        str(directive_path),
+        directive_content,
+        scripts,
+        changelog_entries,
+        context
+    )
+
+    if not analysis:
+        if output_format == 'json':
+            return {'status': 'error', 'message': 'Analysis failed'}
+        return False
+
+    # Apply updates
+    analysis_result, updates_applied = apply_updates(directive_path, analysis, auto_apply, quiet)
+
+    # Extract changelog summary from analysis
+    changelog_match = re.search(r'## Changelog Summary\s*\n(.*?)(?=\n##|\Z)', analysis, re.DOTALL)
+    if changelog_match:
+        changelog_summary = changelog_match.group(1).strip()
+    else:
+        # Extract from Analysis Summary as fallback
+        summary_match = re.search(r'## Analysis Summary\s*\n(.*?)(?=\n##|\Z)', analysis, re.DOTALL)
+        if summary_match:
+            changelog_summary = summary_match.group(1).strip()
+        else:
+            changelog_summary = "Directive reviewed and analyzed for accuracy."
+
+    # Create changelog entry
+    changelog_path = create_changelog_entry(directive_name, changelog_summary, quiet)
+
+    # Return JSON format if requested
+    if output_format == 'json':
+        import json
+        result = {
+            'status': 'success',
+            'directive': directive_name,
+            'updates_applied': updates_applied,
+            'changelog_path': str(changelog_path),
+            'summary': changelog_summary[:200]  # Truncate for brevity
+        }
+        print(json.dumps(result, indent=2))
+        return result
+
+    return True
+
+def main():
+    parser = argparse.ArgumentParser(
+        description="Review execution scripts and update directives to reflect current behavior"
+    )
+    parser.add_argument(
+        "directives",
+        nargs="*",
+        help="Directive name(s) to review (without .md extension), or use --all"
+    )
+    parser.add_argument(
+        "--all",
+        action="store_true",
+        help="Review all directives"
+    )
+    parser.add_argument(
+        "--context",
+        help="Optional context about recent changes or learnings to incorporate",
+        default=None
+    )
+    parser.add_argument(
+        "--learnings",
+        help="Alias for --context (what was learned during execution)",
+        default=None
+    )
+    parser.add_argument(
+        "--no-apply",
+        action="store_true",
+        help="Analyze only, don't apply updates automatically"
+    )
+    parser.add_argument(
+        "--quiet",
+        action="store_true",
+        help="Suppress verbose output, show only essential information"
+    )
+    parser.add_argument(
+        "--format",
+        choices=['text', 'json'],
+        default='text',
+        help="Output format: 'text' (default) or 'json' for machine-readable output"
+    )
+
+    args = parser.parse_args()
+
+    # Use learnings if provided (alias for context)
+    context = args.context or args.learnings
+
+    # Determine which directives to process
+    if args.all:
+        directive_files = find_directives()
+        directive_names = [f.stem for f in directive_files]
+        if not args.quiet:
+            print(f"Processing all {len(directive_names)} directives...\n")
+    elif args.directives:
+        directive_names = args.directives
+    else:
+        print("Error: Provide directive name(s) or use --all", file=sys.stderr)
+        parser.print_help()
+        sys.exit(1)
+
+    # Process each directive
+    success_count = 0
+    results = []
+
+    for directive_name in directive_names:
+        if not args.quiet and args.format != 'json':
+            print(f"\n{'='*80}")
+            print(f"Processing: {directive_name}")
+            print('='*80)
+
+        result = process_directive(
+            directive_name,
+            context=context,
+            auto_apply=not args.no_apply,
+            quiet=args.quiet,
+            output_format=args.format
+        )
+
+        if result:
+            success_count += 1
+            if args.format == 'json':
+                results.append(result)
+
+        # Add separator between directives (only in text mode)
+        if not args.quiet and args.format == 'text' and directive_name != directive_names[-1]:
+            print("\n")
+
+    # Summary
+    if args.format == 'text' and not args.quiet:
+        print(f"\n{'='*80}")
+        print(f"SUMMARY: Successfully processed {success_count}/{len(directive_names)} directives")
+        print('='*80)
+
+    if success_count < len(directive_names):
+        sys.exit(1)
+
+if __name__ == "__main__":
+    main()

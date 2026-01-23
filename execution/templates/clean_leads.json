@@ -1,0 +1,49 @@
+{
+  "version": "1.0",
+  "metadata": {
+    "name": "Clean Leads - Remove Non-Founders",
+    "description": "Remove invalid entries and keep only Founder/Owner contacts"
+  },
+  "sheet_config": {
+    "create_backup": true,
+    "backup_suffix": "_backup_{timestamp}"
+  },
+  "operations": [
+    {
+      "type": "delete",
+      "order": 1,
+      "description": "Remove rows with empty Email",
+      "config": {
+        "conditions": [
+          {"column": "Email", "operator": "is_empty", "value": null}
+        ],
+        "logic": "AND"
+      }
+    },
+    {
+      "type": "delete",
+      "order": 2,
+      "description": "Keep only Founders/Owners/CEOs",
+      "config": {
+        "conditions": [
+          {
+            "column": "Job Title",
+            "operator": "not_contains_any",
+            "value": ["Founder", "Owner", "CEO", "Co-Founder", "Chief Executive"]
+          }
+        ],
+        "logic": "AND"
+      }
+    },
+    {
+      "type": "sort",
+      "order": 3,
+      "description": "Sort by Company Name ascending",
+      "config": {
+        "columns": [
+          {"column": "Company Name", "ascending": true}
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,242 @@
+#!/usr/bin/env python3
+"""
+Code review sub-agent: Analyzes execution scripts for efficiency, effectiveness,
+security, and best practices using Claude Opus 4.5.
+"""
+
+import os
+import sys
+import argparse
+from datetime import datetime
+from dotenv import load_dotenv
+from anthropic import Anthropic
+
+# Load environment variables
+load_dotenv()
+
+REVIEW_PROMPT_TEMPLATE = """You are an expert code reviewer with deep expertise in Python, software architecture, security, and performance optimization. Your task is to perform a comprehensive review of the following Python script with completely fresh eyes.
+
+{context_section}
+
+SCRIPT TO REVIEW:
+File: {script_path}
+
+```python
+{script_content}
+```
+
+REVIEW DIMENSIONS:
+Analyze the script across these dimensions:
+
+1. **Efficiency**
+   - Performance bottlenecks or unnecessary operations
+   - Algorithm optimizations
+   - Resource usage (memory, CPU, API calls)
+   - Opportunities for parallelization or async operations
+
+2. **Effectiveness**
+   - Does it correctly solve the stated problem?
+   - Edge cases and error scenarios handled?
+   - Input validation
+   - Output quality and completeness
+
+3. **Security**
+   - API key and credential handling
+   - Input sanitization and injection vulnerabilities
+   - Error messages that might leak sensitive data
+   - Dependency security considerations
+
+4. **Code Quality**
+   - Readability and maintainability
+   - Error handling and logging
+   - Code organization and structure
+   - Documentation (comments, docstrings)
+   - Type hints and validation
+
+5. **Best Practices**
+   - Pythonic patterns and idioms
+   - Modern Python standards (3.8+)
+   - Dependency management
+   - Configuration handling
+   - Testing considerations
+
+6. **Architecture**
+   - Separation of concerns
+   - Reusability and modularity
+   - Adherence to single responsibility principle
+   - Integration with broader system
+
+OUTPUT FORMAT:
+Provide your review in the following structured format:
+
+## Executive Summary
+[2-3 sentences summarizing the overall code quality and main findings]
+
+## Critical Issues (Must Fix)
+[Security vulnerabilities, correctness bugs, data loss risks]
+- Issue: [Description]
+  Location: [Line numbers or function name]
+  Impact: [What could go wrong]
+  Fix: [Specific recommendation with code example if applicable]
+
+## High Priority (Should Fix)
+[Performance problems, reliability issues, missing error handling]
+- Issue: [Description]
+  Location: [Line numbers or function name]
+  Impact: [What could go wrong]
+  Fix: [Specific recommendation with code example if applicable]
+
+## Medium Priority (Recommended)
+[Code quality, maintainability, minor optimizations]
+- Issue: [Description]
+  Location: [Line numbers or function name]
+  Impact: [Why this matters]
+  Fix: [Specific recommendation]
+
+## Low Priority (Nice to Have)
+[Style improvements, minor refactoring, documentation enhancements]
+- Issue: [Description]
+  Location: [Line numbers or function name]
+  Fix: [Specific recommendation]
+
+## Architectural Recommendations
+[Higher-level suggestions about structure, patterns, or system integration]
+
+## Positive Aspects
+[What the code does well - important for learning and morale]
+
+Be specific, actionable, and thorough. Provide code examples for fixes where helpful. Focus on practical improvements that make the code more robust, maintainable, and efficient."""
+
+def read_script(script_path):
+    """
+    Read the script file to review.
+    """
+    if not os.path.exists(script_path):
+        print(f"Error: Script not found at {script_path}", file=sys.stderr)
+        return None
+
+    try:
+        with open(script_path, 'r') as f:
+            content = f.read()
+        return content
+    except Exception as e:
+        print(f"Error reading script: {e}", file=sys.stderr)
+        return None
+
+def perform_review(script_path, script_content, context=None):
+    """
+    Send the script to Claude Opus 4.5 for review.
+    """
+    api_key = os.getenv("ANTHROPIC_API_KEY")
+    if not api_key:
+        print("Error: ANTHROPIC_API_KEY not found in .env", file=sys.stderr)
+        return None
+
+    # Build context section if provided
+    context_section = ""
+    if context:
+        context_section = f"""CONTEXT:
+{context}
+
+"""
+
+    # Build the full prompt
+    prompt = REVIEW_PROMPT_TEMPLATE.format(
+        context_section=context_section,
+        script_path=script_path,
+        script_content=script_content
+    )
+
+    print(f"Initiating code review for {script_path}...")
+    print("Using Claude Opus 4.5 for analysis...")
+
+    try:
+        client = Anthropic(api_key=api_key)
+
+        # Use Claude Opus 4.5 (most capable model)
+        response = client.messages.create(
+            model="claude-opus-4-5-20251101",
+            max_tokens=16000,
+            temperature=0.2,  # Lower temperature for more consistent, analytical output
+            messages=[
+                {
+                    "role": "user",
+                    "content": prompt
+                }
+            ]
+        )
+
+        # Extract the review from the response
+        review = response.content[0].text
+        return review
+
+    except Exception as e:
+        print(f"Error during review: {e}", file=sys.stderr)
+        return None
+
+def save_review(review, script_path):
+    """
+    Save the review to a timestamped file.
+    """
+    timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+    output_dir = ".tmp"
+    os.makedirs(output_dir, exist_ok=True)
+
+    # Extract script name without path and extension
+    script_name = os.path.basename(script_path).replace('.py', '')
+    filename = f"{output_dir}/review_{script_name}_{timestamp}.md"
+
+    with open(filename, 'w') as f:
+        f.write(f"# Code Review: {script_path}\n")
+        f.write(f"**Date**: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}\n")
+        f.write(f"**Reviewer**: Claude Opus 4.5\n\n")
+        f.write("---\n\n")
+        f.write(review)
+
+    print(f"\nReview saved to: {filename}")
+    return filename
+
+def main():
+    parser = argparse.ArgumentParser(
+        description="Review Python execution scripts for quality, efficiency, and security"
+    )
+    parser.add_argument(
+        "script_path",
+        help="Path to the Python script to review (e.g., execution/scrape_apify.py)"
+    )
+    parser.add_argument(
+        "--context",
+        help="Optional context about what the script should do or specific concerns",
+        default=None
+    )
+    parser.add_argument(
+        "--no-save",
+        action="store_true",
+        help="Don't save the review to a file, only print to stdout"
+    )
+
+    args = parser.parse_args()
+
+    # Read the script
+    script_content = read_script(args.script_path)
+    if not script_content:
+        sys.exit(1)
+
+    # Perform the review
+    review = perform_review(args.script_path, script_content, args.context)
+    if not review:
+        sys.exit(1)
+
+    # Print the review
+    print("\n" + "="*80)
+    print(review)
+    print("="*80 + "\n")
+
+    # Save the review unless --no-save flag is used
+    if not args.no_save:
+        save_review(review, args.script_path)
+
+    print("Review complete!")
+
+if __name__ == "__main__":
+    main()

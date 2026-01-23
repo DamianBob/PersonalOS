@@ -1,0 +1,41 @@
+{
+  "version": "1.0",
+  "metadata": {
+    "name": "Group Hot Leads",
+    "description": "Move high-priority leads (Founders/CEOs from target companies) to 'Hot Leads' tab"
+  },
+  "sheet_config": {
+    "create_backup": true,
+    "backup_suffix": "_backup_{timestamp}"
+  },
+  "operations": [
+    {
+      "type": "group",
+      "order": 1,
+      "description": "Move Founders/CEOs to Hot Leads tab",
+      "config": {
+        "conditions": [
+          {
+            "column": "job title",
+            "operator": "contains_any",
+            "value": ["Founder", "Co-Founder", "CEO", "Chief Executive"]
+          }
+        ],
+        "logic": "AND",
+        "target_worksheet": "Hot Leads",
+        "create_if_missing": true,
+        "remove_from_source": true
+      }
+    },
+    {
+      "type": "sort",
+      "order": 2,
+      "description": "Sort remaining leads by company name",
+      "config": {
+        "columns": [
+          {"column": "company", "ascending": true}
+        ]
+      }
+    }
+  ]
+}

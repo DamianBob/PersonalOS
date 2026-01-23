@@ -1,0 +1,65 @@
+{
+  "version": "1.0",
+  "metadata": {
+    "name": "Sort Decision Makers to Top",
+    "description": "Organize sheet to show decision-makers first, others at bottom"
+  },
+  "sheet_config": {
+    "create_backup": true,
+    "backup_suffix": "_backup_{timestamp}"
+  },
+  "operations": [
+    {
+      "type": "add_column",
+      "order": 1,
+      "description": "Add Priority column (1=decision-maker, 2=other)",
+      "config": {
+        "column_name": "Priority",
+        "rules": [
+          {
+            "conditions": [
+              {
+                "column": "job title",
+                "operator": "contains_any",
+                "value": [
+                  "Founder",
+                  "Co-Founder",
+                  "Owner",
+                  "Business Owner",
+                  "CEO",
+                  "Chief Executive",
+                  "CRO",
+                  "Chief Revenue",
+                  "CMO",
+                  "Chief Marketing"
+                ]
+              }
+            ],
+            "logic": "AND",
+            "value": "1"
+          }
+        ],
+        "default_value": "2"
+      }
+    },
+    {
+      "type": "sort",
+      "order": 2,
+      "description": "Sort by Priority (decision-makers first), then by company name",
+      "config": {
+        "columns": [
+          {"column": "Priority", "ascending": true},
+          {"column": "company", "ascending": true}
+        ]
+      }
+    },
+    {
+      "type": "remove_column",
+      "order": 3,
+      "description": "Remove temporary Priority column",
+      "config": {
+        "columns": ["Priority"]
+      }
+    }
+  ]
+}

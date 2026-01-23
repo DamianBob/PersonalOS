@@ -1,0 +1,49 @@
+{
+  "version": "1.0",
+  "metadata": {
+    "name": "Archive Old Leads",
+    "description": "Archive leads older than 90 days to Archive tab"
+  },
+  "sheet_config": {
+    "create_backup": true,
+    "backup_suffix": "_backup_{timestamp}"
+  },
+  "operations": [
+    {
+      "type": "filter",
+      "order": 1,
+      "description": "Archive leads with no contact in 90+ days",
+      "config": {
+        "conditions": [
+          {"column": "Last Contact", "operator": "older_than_days", "value": 90}
+        ],
+        "archive_worksheet": "Archive",
+        "create_if_missing": true,
+        "logic": "AND"
+      }
+    },
+    {
+      "type": "filter",
+      "order": 2,
+      "description": "Archive leads marked as Closed/Lost",
+      "config": {
+        "conditions": [
+          {"column": "Status", "operator": "in_list", "value": ["Closed", "Lost", "Unresponsive"]}
+        ],
+        "archive_worksheet": "Archive",
+        "create_if_missing": true,
+        "logic": "AND"
+      }
+    },
+    {
+      "type": "sort",
+      "order": 3,
+      "description": "Sort remaining active leads by Last Contact (newest first)",
+      "config": {
+        "columns": [
+          {"column": "Last Contact", "ascending": false}
+        ]
+      }
+    }
+  ]
+}

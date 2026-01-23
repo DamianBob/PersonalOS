@@ -1,0 +1,342 @@
+{
+  "examples": [
+    {
+      "campaign_name": "Pipeline Drop-Off Map - Direct Diagnostic Offer",
+      "context": {
+        "target_audience": "Agency founders scaling their operations",
+        "value_proposition": "Free Pipeline Drop-Off Map diagnostic that identifies where leads disappear before booked calls",
+        "tone": "Direct, consultative, no-fluff, value-first",
+        "industry": "Marketing/Growth Agencies"
+      },
+      "sequences": [
+        {
+          "seq_number": 1,
+          "subject": "Quick question about {{company_name}}'s pipeline",
+          "body": "{{first_name}}, thought you might be a good fit for something we built to help agency founders identify where leads disappear before they reach booked calls.\n\nCan I send you the Pipeline Drop-Off Map?\n\nDamian\nNeoCyberAcquisition",
+          "delay_days": 0
+        },
+        {
+          "seq_number": 2,
+          "subject": "",
+          "body": "{{first_name}}, following up on this.\n\nThe diagnostic shows where leads leak between capture and booked call. Most agencies discover 10-20% of inbound volume evaporates before it enters the CRM.\n\nStill relevant?\n\nDamian",
+          "delay_days": 3
+        },
+        {
+          "seq_number": 3,
+          "subject": "Closing your file",
+          "body": "{{first_name}}, assume the timing isn't right.\n\nIf pipeline leaks become urgent later, the diagnostic is here: [link]\n\nCompletely self-sufficient. You can run it yourself in under 5 minutes.\n\nDamian",
+          "delay_days": 8
+        }
+      ],
+      "performance": {
+        "open_rate": "Currently running",
+        "reply_rate": "Currently running",
+        "notes": "Short, direct approach. Subject line personalized but simple. Body focuses on single diagnostic benefit. Follow-ups increase urgency without being pushy. Breakup email offers self-service link."
+      }
+    },
+    {
+      "campaign_name": "Full Diagnostic Bundle - Resource-Heavy Approach",
+      "context": {
+        "target_audience": "Agency founders scaling operations",
+        "value_proposition": "Complete diagnostic set (5 frameworks) that identifies operational leaks in under 10 minutes",
+        "tone": "Consultative, framework-focused, educational",
+        "industry": "Marketing/Growth Agencies"
+      },
+      "sequences": [
+        {
+          "seq_number": 1,
+          "subject": "Agency infrastructure diagnostics",
+          "body": "{{first_name}}, noticed {{company_name}} is scaling and thought you'd be a good fit for the diagnostic set we built for agency founders.\n\nFive frameworks that identify operational leaks in under 10 minutes:\n\nPipeline Drop-Off Map\nLatency Friction Blueprint\nWorkload Jam Checklist\nCRM Integrity Test\nInfrastructure Blind Spot Map\n\nCan I send the set over?\n\nDamian\nNeoCyberAcquisition",
+          "delay_days": 0
+        },
+        {
+          "seq_number": 2,
+          "subject": "",
+          "body": "{{first_name}}, circling back.\n\nEach diagnostic takes under 5 minutes and reveals where your systems break. Most founders find 2-3 critical leaks they didn't know existed.\n\nWorth taking a look?\n\nDamian",
+          "delay_days": 3
+        },
+        {
+          "seq_number": 3,
+          "subject": "Last one",
+          "body": "{{first_name}}, not going to keep pinging you.\n\nThe full diagnostic set is here if you want it later: [link]\n\nFive frameworks. Self-guided. No strings.\n\nGood luck with the scaling.\n\nDamian",
+          "delay_days": 8
+        }
+      ],
+      "performance": {
+        "open_rate": "Currently running",
+        "reply_rate": "Currently running",
+        "notes": "Lists all 5 diagnostics upfront. Creates perceived value through volume. Good for prospects who want comprehensive resources. Breakup maintains goodwill."
+      }
+    },
+    {
+      "campaign_name": "CRM Chaos Angle - Specific Pain Point",
+      "context": {
+        "target_audience": "Agency founders with CRM data quality issues",
+        "value_proposition": "Two-Minute CRM Integrity Test that reveals forecast inflation and data decay",
+        "tone": "Problem-focused, urgent but not aggressive, data-driven",
+        "industry": "Marketing/Growth Agencies"
+      },
+      "sequences": [
+        {
+          "seq_number": 1,
+          "subject": "{{company_name}}'s CRM accuracy",
+          "body": "{{first_name}}, thought you might be a good fit for a diagnostic we built that shows where agency CRMs break (stale deals, duplicates, missing data).\n\nMost founders discover their forecast is inflated by 20-30%.\n\nCan I send the Two-Minute CRM Integrity Test?\n\nDamian\nNeoCyberAcquisition",
+          "delay_days": 0
+        },
+        {
+          "seq_number": 2,
+          "subject": "",
+          "body": "{{first_name}}, reaching out once more.\n\nThe test identifies three failure points that cause CRM decay. Takes two minutes. Shows you exactly what to fix first.\n\nWant me to send it?\n\nDamian",
+          "delay_days": 3
+        },
+        {
+          "seq_number": 3,
+          "subject": "Probably not the right time",
+          "body": "{{first_name}}, guessing CRM integrity isn't a priority right now.\n\nIf it becomes one, the diagnostic is here: [link]\n\nSelf-guided. Two minutes. No follow-up from me unless you reach out.\n\nDamian",
+          "delay_days": 8
+        }
+      ],
+      "performance": {
+        "open_rate": "Currently running",
+        "reply_rate": "Currently running",
+        "notes": "Targets specific pain point (CRM accuracy). Uses shocking stat (20-30% forecast inflation). Emphasizes speed (two minutes). Good for prospects with known CRM issues."
+      }
+    },
+    {
+      "campaign_name": "Marketing Agency Australia A1, Capture Gap (Blind Spot Test)",
+      "context": {
+        "target_audience": "Founders/Owners of marketing agencies in Australia (1-50 headcount)",
+        "value_proposition": "Blind Spot Test that identifies where form fills and DMs fail to reach CRM",
+        "tone": "Direct, consultative, specific numbers, no fluff",
+        "industry": "Marketing Agencies"
+      },
+      "sequences": [
+        {
+          "seq_number": 1,
+          "subject": "10% capture gap",
+          "body": "Hi {{first_name}},\n\nMost agency founders I speak with assume their lead capture is completely accurate.\n\nIn reality, our audits consistently find a 5-10% gap where form fills and DMs never actually hit the CRM.\n\nOn a volume of 100 leads, that is roughly 120k in annual revenue evaporating invisibly.\n\nI built a Blind Spot Test that identifies exactly where these leaks are happening in your current stack.\n\nMind if I send it over? It takes about 2 minutes to run.\n\nBest,\nDamian\nNeocyberacquisition\nLinkedin at: damianbobica",
+          "delay_days": 0
+        },
+        {
+          "seq_number": 2,
+          "subject": "",
+          "body": "Hey {{first_name}},\n\nRealized I didn't mention, the test also flags where duplicate records are inflating your lead counts.\n\nMost agency owners I've shown it to didn't know that was happening until they ran it.\n\nWant me to send it over?\n\nBest,\nDamian\nNeocyberacquisition\nLinkedin at: damianbobica",
+          "delay_days": 3
+        },
+        {
+          "seq_number": 3,
+          "subject": "closing the loop",
+          "body": "Hi {{first_name}},\n\nI'll assume the timing isn't right.\n\nIf you ever want to check where leads might be slipping through your capture setup, the offer stands.\n\nOtherwise, I'll stop reaching out.\n\nBest of luck with {{company_name}}.\n\nBest,\nDamian\nNeocyberacquisition\nLinkedin at: damianbobica",
+          "delay_days": 5
+        }
+      ],
+      "performance": {
+        "open_rate": "Currently running",
+        "reply_rate": "Currently running",
+        "notes": "A/B test variant A1. Focuses on capture gap with specific 5-10% stat and 120k revenue impact. Blind Spot Test offer."
+      }
+    },
+    {
+      "campaign_name": "Marketing Agency Australia A2, Capture Gap (CRM Map)",
+      "context": {
+        "target_audience": "Founders/Owners of marketing agencies in Australia (1-50 headcount)",
+        "value_proposition": "Special map to find CRM inconsistencies, AI-driven Capture Layer solution",
+        "tone": "Direct, consultative, specific numbers, no fluff",
+        "industry": "Marketing Agencies"
+      },
+      "sequences": [
+        {
+          "seq_number": 1,
+          "subject": "The map for {{company_name}}",
+          "body": "Hi {{first_name}},\n\nWe have created a special map that helps you find inconsistencies within your internal ops and CRM.\n\nThe most critical test is on Page 4, comparing yesterday's total inbound hits (across channels) vs. actual CRM records created.\n\nIf those numbers don't match, you have an active leak.\n\nWe help agencies fix this by building an AI-driven \"Capture Layer\" that logs every touchpoint automatically, 24/7.\n\nShould I send it to you? (you don't need to pay for it)\n\nBest,\nDamian\nNeocyberacquisition\nLinkedin at: damianbobica",
+          "delay_days": 0
+        },
+        {
+          "seq_number": 2,
+          "subject": "",
+          "body": "Hey {{first_name}},\n\nRealized I didn't mention, the test also flags where duplicate records are inflating your lead counts.\n\nMost agency owners I've shown it to didn't know that was happening until they ran it.\n\nWant me to send it over?\n\nBest,\nDamian\nNeocyberacquisition\nLinkedin at: damianbobica",
+          "delay_days": 3
+        },
+        {
+          "seq_number": 3,
+          "subject": "closing the loop",
+          "body": "Hi {{first_name}},\n\nI'll assume the timing isn't right.\n\nIf you ever want to check where leads might be slipping through your capture setup, the offer stands.\n\nOtherwise, I'll stop reaching out.\n\nBest of luck with {{company_name}}.\n\nBest,\nDamian\nNeocyberacquisition\nLinkedin at: damianbobica",
+          "delay_days": 5
+        }
+      ],
+      "performance": {
+        "open_rate": "Currently running",
+        "reply_rate": "Currently running",
+        "notes": "A/B test variant A2. Focuses on CRM map with Page 4 diagnostic hook. Mentions AI Capture Layer solution."
+      }
+    },
+    {
+      "campaign_name": "Marketing Agency Australia B1, Speed to Lead (Latency Audit)",
+      "context": {
+        "target_audience": "Founders/Owners of marketing agencies in Australia (1-50 headcount)",
+        "value_proposition": "Latency Friction Audit identifying 3 major Drop Zones that kill conversions",
+        "tone": "Direct, data-driven, urgency through stats not pressure",
+        "industry": "Marketing Agencies"
+      },
+      "sequences": [
+        {
+          "seq_number": 1,
+          "subject": "Speed to lead at {{company_name}}",
+          "body": "Hi {{first_name}},\n\nIndustry data shows that responding to a lead in under 5 minutes converts 10x higher than waiting just one hour.\n\nYet, most agencies average 30+ minutes due to manual \"tool switching\" lag.\n\nWe've developed a Latency Friction Audit based on the 3 major \"Drop Zones\" that kill conversions before a conversation even starts.\n\nCan I send you the blueprint to verify your team's actual response latency? (you don't need to pay for it)\n\nBest,\nDamian\nNeocyberacquisition\nLinkedin at: damianbobica",
+          "delay_days": 0
+        },
+        {
+          "seq_number": 2,
+          "subject": "",
+          "body": "Hey {{first_name}},\n\nOne thing I didn't mention, the blueprint also covers the \"tool switching\" problem.\n\nThat's usually where the 25+ minute delay happens, not the actual response itself.\n\nWant me to send it?\n\nBest,\nDamian\nNeocyberacquisition\nLinkedin at: damianbobica",
+          "delay_days": 3
+        },
+        {
+          "seq_number": 3,
+          "subject": "last one from me",
+          "body": "Hi {{first_name}},\n\nDoesn't seem like this is a priority right now, which is fair.\n\nIf response latency ever becomes something you want to dig into, the blueprint is yours.\n\nI'll step back for now.\n\nBest,\nDamian\nNeocyberacquisition\nLinkedin at: damianbobica",
+          "delay_days": 5
+        }
+      ],
+      "performance": {
+        "open_rate": "Currently running",
+        "reply_rate": "Currently running",
+        "notes": "A/B test variant B1. Focuses on 5-minute response window stat (10x conversion). Latency Friction Audit with 3 Drop Zones."
+      }
+    },
+    {
+      "campaign_name": "Marketing Agency Australia B2, Speed to Lead (30-Min Gap)",
+      "context": {
+        "target_audience": "Founders/Owners of marketing agencies in Australia (1-50 headcount)",
+        "value_proposition": "Workflows that handle First Response instantly, under 60 seconds, 24/7",
+        "tone": "Direct, solution-focused, specific revenue impact",
+        "industry": "Marketing Agencies"
+      },
+      "sequences": [
+        {
+          "seq_number": 1,
+          "subject": "Fixing the 30-minute gap",
+          "body": "Hi {{first_name}},\n\nMost founders find that most of the potential leads are lost in the starting phases, they found delays in the \"Inbox-to-contact\" phase.\n\nWe fix this by deploying solid workflows that handle the \"First Response\" instantly, in under 60 seconds, 24/7. This typically recovers ~120k in lost pipeline annually for agencies at your scale.\n\nShould I send you the blueprint to see how the workflow handles the triage?\n\nBest,\nDamian\nNeocyberacquisition\nLinkedin at: damianbobica",
+          "delay_days": 0
+        },
+        {
+          "seq_number": 2,
+          "subject": "",
+          "body": "Hey {{first_name}},\n\nOne thing I didn't mention, the blueprint also covers the \"tool switching\" problem.\n\nThat's usually where the 25+ minute delay happens, not the actual response itself.\n\nWant me to send it?\n\nBest,\nDamian\nNeocyberacquisition\nLinkedin at: damianbobica",
+          "delay_days": 3
+        },
+        {
+          "seq_number": 3,
+          "subject": "last one from me",
+          "body": "Hi {{first_name}},\n\nDoesn't seem like this is a priority right now, which is fair.\n\nIf response latency ever becomes something you want to dig into, the blueprint is yours.\n\nI'll step back for now.\n\nBest,\nDamian\nNeocyberacquisition\nLinkedin at: damianbobica",
+          "delay_days": 5
+        }
+      ],
+      "performance": {
+        "open_rate": "Currently running",
+        "reply_rate": "Currently running",
+        "notes": "A/B test variant B2. Focuses on Inbox-to-contact phase and 60-second response solution. 120k revenue recovery hook."
+      }
+    },
+    {
+      "campaign_name": "Marketing Agency Australia C1, Pipeline Stagnation (CRM Integrity)",
+      "context": {
+        "target_audience": "Founders/Owners of marketing agencies in Australia (1-50 headcount)",
+        "value_proposition": "2-Minute CRM Integrity Test exposing ghost deals and duplicate records",
+        "tone": "Direct, diagnostic-focused, revenue forecasting angle",
+        "industry": "Marketing Agencies"
+      },
+      "sequences": [
+        {
+          "seq_number": 1,
+          "subject": "33% of {{company_name}}'s pipeline",
+          "body": "Hi {{first_name}},\n\nWe typically find that 33% of an agency's \"active\" pipeline is actually functionally dead, stalled in stages like \"Proposal Sent\" with no activity for 7+ days.\n\nThis creates false confidence and breaks revenue forecasting.\n\nI have a 2-Minute CRM Integrity Test that exposes these \"ghost deals\" and highlights duplicate records inflating your numbers.\n\nWant me to send the doc over?\n\nBest,\nDamian\nNeocyberacquisition\nLinkedin at: damianbobica",
+          "delay_days": 0
+        },
+        {
+          "seq_number": 2,
+          "subject": "",
+          "body": "Hey {{first_name}},\n\nWorth mentioning, the test also catches duplicate contact records that make pipeline numbers look bigger than they actually are.\n\nTakes about 2 minutes to run.\n\nShould I send it over?\n\nBest,\nDamian\nNeocyberacquisition\nLinkedin at: damianbobica",
+          "delay_days": 3
+        },
+        {
+          "seq_number": 3,
+          "subject": "removing you from my list",
+          "body": "Hi {{first_name}},\n\nI'll take the silence as a \"not now.\"\n\nIf cleaning up stalled deals or running revival campaigns ever becomes relevant, the doc is still available.\n\nOtherwise, I'll stop reaching out.\n\nWishing you the best with {{company_name}}.\n\nBest,\nDamian\nNeocyberacquisition\nLinkedin at: damianbobica",
+          "delay_days": 5
+        }
+      ],
+      "performance": {
+        "open_rate": "Currently running",
+        "reply_rate": "Currently running",
+        "notes": "A/B test variant C1. Focuses on 33% dead pipeline stat. CRM Integrity Test for ghost deals and duplicates."
+      }
+    },
+    {
+      "campaign_name": "Marketing Agency Australia C2, Pipeline Stagnation (Hygiene Automations)",
+      "context": {
+        "target_audience": "Founders/Owners of marketing agencies in Australia (1-50 headcount)",
+        "value_proposition": "Pipeline Hygiene Automations with AI-driven archiving and Revival Campaigns",
+        "tone": "Direct, solution-focused, time-saving angle",
+        "industry": "Marketing Agencies"
+      },
+      "sequences": [
+        {
+          "seq_number": 1,
+          "subject": "Stagnation loss",
+          "body": "Hi {{first_name}},\n\nResearch shows that most founders suffer a loss of close to 33% due to stagnation.\n\nThis isn't just bad data, it's about 40 hours a month of your team's time wasted chasing leads that will never close.\n\nWe build \"Pipeline Hygiene Automations\" that archive stalled deals and enforce \"Next Step\" protocols using AI.\n\nAnd they run \"Revival Campaigns\" to leads that were lost over archived over time, managing to convert a minimum of 1-2 leads that would otherwise be lost.\n\nWould you be opposed to having a chat about it? (or should I remove you from my list?)\n\nBest,\nDamian\nNeocyberacquisition\nLinkedin at: damianbobica",
+          "delay_days": 0
+        },
+        {
+          "seq_number": 2,
+          "subject": "",
+          "body": "Hey {{first_name}},\n\nWorth mentioning, the test also catches duplicate contact records that make pipeline numbers look bigger than they actually are.\n\nTakes about 2 minutes to run.\n\nShould I send it over?\n\nBest,\nDamian\nNeocyberacquisition\nLinkedin at: damianbobica",
+          "delay_days": 3
+        },
+        {
+          "seq_number": 3,
+          "subject": "removing you from my list",
+          "body": "Hi {{first_name}},\n\nI'll take the silence as a \"not now.\"\n\nIf cleaning up stalled deals or running revival campaigns ever becomes relevant, the doc is still available.\n\nOtherwise, I'll stop reaching out.\n\nWishing you the best with {{company_name}}.\n\nBest,\nDamian\nNeocyberacquisition\nLinkedin at: damianbobica",
+          "delay_days": 5
+        }
+      ],
+      "performance": {
+        "open_rate": "Currently running",
+        "reply_rate": "Currently running",
+        "notes": "A/B test variant C2. Focuses on 40 hours wasted monthly. Pipeline Hygiene Automations with Revival Campaigns solution."
+      }
+    }
+  ],
+  "_instructions": {
+    "note": "These are real cold email campaigns currently running for NeoCyberAcquisition targeting agency founders",
+    "personalization_variables": [
+      "{{first_name}} - Lead's first name (REQUIRED - used in every email)",
+      "{{company_name}} - Lead's company name (used in subjects and specific contexts)",
+      "[link] - Resource URL placeholder (replaced with actual diagnostic links)"
+    ],
+    "style_principles": [
+      "Direct and concise, no corporate fluff",
+      "Value-first approach, lead with the benefit",
+      "Low-pressure CTAs, always gives them an easy out",
+      "Breakup emails maintain goodwill and offer self-service",
+      "Use specific numbers (5 minutes, 20-30%, etc.) for credibility",
+      "Signature is just 'Damian' + company name (no title, no phone)",
+      "Empty subject on follow-up email 2 = threaded reply",
+      "New subject on email 3 = separate thread for breakup",
+      "NEVER use dashes (-) in copy, use commas instead",
+      "NEVER use 'just following up', 'circling back', 'bumping this up' or similar generic sales phrases",
+      "Email 2 should add NEW information, not just nudge",
+      "NEVER use the word 'free', it triggers spam filters"
+    ],
+    "timing_notes": [
+      "Email 1: Day 0",
+      "Email 2: Day 3-4 after Email 1 (only if no reply)",
+      "Email 3: Day 8-10 after Email 1 (breakup, only if no reply to Email 2)",
+      "Best send times: Tuesday-Thursday, 11 AM - 1 PM prospect timezone"
+    ],
+    "schedule_settings": [
+      "An email will be sent every: 5 minutes",
+      "Max Number Of New Leads Reached Per Day Per Campaign: 100"
+    ]
+  }
+}

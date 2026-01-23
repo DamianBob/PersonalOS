@@ -1,0 +1,77 @@
+{
+  "version": "1.0",
+  "metadata": {
+    "name": "Organize Leads with Priority Groups",
+    "description": "Clean leads, then group by priority into separate tabs"
+  },
+  "sheet_config": {
+    "create_backup": true,
+    "backup_suffix": "_backup_{timestamp}"
+  },
+  "operations": [
+    {
+      "type": "delete",
+      "order": 1,
+      "description": "Remove rows with empty Email",
+      "config": {
+        "conditions": [
+          {"column": "Email", "operator": "is_empty", "value": null}
+        ],
+        "logic": "AND"
+      }
+    },
+    {
+      "type": "delete",
+      "order": 2,
+      "description": "Keep only decision-makers",
+      "config": {
+        "conditions": [
+          {
+            "column": "Job Title",
+            "operator": "not_contains_any",
+            "value": ["Founder", "Owner", "CEO", "Co-Founder", "President", "VP", "Director"]
+          }
+        ],
+        "logic": "AND"
+      }
+    },
+    {
+      "type": "group",
+      "order": 3,
+      "description": "Move high-priority leads to Hot Leads tab",
+      "config": {
+        "conditions": [
+          {"column": "Priority", "operator": "equals", "value": "High"}
+        ],
+        "target_worksheet": "Hot Leads",
+        "create_if_missing": true,
+        "remove_from_source": true,
+        "logic": "AND"
+      }
+    },
+    {
+      "type": "group",
+      "order": 4,
+      "description": "Move medium-priority leads to Warm Leads tab",
+      "config": {
+        "conditions": [
+          {"column": "Priority", "operator": "equals", "value": "Medium"}
+        ],
+        "target_worksheet": "Warm Leads",
+        "create_if_missing": true,
+        "remove_from_source": true,
+        "logic": "AND"
+      }
+    },
+    {
+      "type": "sort",
+      "order": 5,
+      "description": "Sort remaining leads by Company Name",
+      "config": {
+        "columns": [
+          {"column": "Company Name", "ascending": true}
+        ]
+      }
+    }
+  ]
+}

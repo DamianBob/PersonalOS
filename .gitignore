@@ -1,0 +1,38 @@
+# Environment & Credentials
+.env
+credentials.json
+token.json
+
+# Local settings with permissions/secrets
+.claude/settings.local.json
+.agent/settings.local.json
+*.local.json
+
+# Temporary files (intermediates, not deliverables)
+.tmp/
+*.tmp
+*.temp
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+
+# IDE
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# DO NOT IGNORE these workspace config files
+# They enforce CLAUDE.md as system prompt
+!.vscode/settings.json
+!.clauderc

@@ -1,0 +1,30 @@
+{
+  "claude.customInstructions": "Always read and follow the instructions in CLAUDE.md, AGENTS.md, and GEMINI.md before starting any task. These files define the 3-layer architecture (Directives, Orchestration, Execution) and sub-agent usage patterns that must be followed for all work in this workspace.",
+
+  "claude.projectContext": {
+    "alwaysInclude": [
+      "CLAUDE.md",
+      "AGENTS.md",
+      "GEMINI.md"
+    ],
+    "priority": "critical"
+  },
+
+  "claude.workspaceInstructions": [
+    "Read CLAUDE.md first to understand the 3-layer architecture before starting any task",
+    "Create directives in directives/ with proper frontmatter (description, triggers, inputs, outputs)",
+    "Build execution scripts in execution/ for deterministic operations",
+    "Automatically invoke Reviewer agent after creating/modifying execution scripts",
+    "Use Documenter agent to capture learnings after self-annealing",
+    "Log all changes to Changelog/YYYY-MM-DD.md",
+    "Never create deliverables in root directory - use cloud services (Google Sheets, etc.)"
+  ],
+
+  "files.exclude": {
+    "**/.tmp": true
+  },
+
+  "files.watcherExclude": {
+    "**/.tmp/**": true
+  }
+}

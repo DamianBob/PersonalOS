@@ -1,0 +1,205 @@
+{
+  "main": {
+    "id": "dcf5c81d0e0f8fe8",
+    "type": "split",
+    "children": [
+      {
+        "id": "35b951cd80fc4b5c",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "2902c09d964269bf",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "System/Commands.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "Commands"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "561962ae6743164d",
+    "type": "split",
+    "children": [
+      {
+        "id": "1d241090037603f1",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "2176fc7a4f37f1a2",
+            "type": "leaf",
+            "state": {
+              "type": "file-explorer",
+              "state": {
+                "sortOrder": "alphabetical",
+                "autoReveal": false
+              },
+              "icon": "lucide-folder-closed",
+              "title": "Files"
+            }
+          },
+          {
+            "id": "510812692d456e74",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "",
+                "matchingCase": false,
+                "explainSearch": false,
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical"
+              },
+              "icon": "lucide-search",
+              "title": "Search"
+            }
+          },
+          {
+            "id": "072893072e210d4a",
+            "type": "leaf",
+            "state": {
+              "type": "bookmarks",
+              "state": {},
+              "icon": "lucide-bookmark",
+              "title": "Bookmarks"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300
+  },
+  "right": {
+    "id": "6498fc70ccec7efb",
+    "type": "split",
+    "children": [
+      {
+        "id": "f62213fe69dd348c",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "12ec11c7e66587a4",
+            "type": "leaf",
+            "state": {
+              "type": "backlink",
+              "state": {
+                "file": "Conversations/2026-01-26-18-30-16.md",
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical",
+                "showSearch": false,
+                "searchQuery": "",
+                "backlinkCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-coming-in",
+              "title": "Backlinks for 2026-01-26-18-30-16"
+            }
+          },
+          {
+            "id": "aed6cf1e0a8476b2",
+            "type": "leaf",
+            "state": {
+              "type": "outgoing-link",
+              "state": {
+                "file": "Conversations/2026-01-26-18-30-16.md",
+                "linksCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-going-out",
+              "title": "Outgoing links from 2026-01-26-18-30-16"
+            }
+          },
+          {
+            "id": "31cf74f3e088af51",
+            "type": "leaf",
+            "state": {
+              "type": "tag",
+              "state": {
+                "sortOrder": "frequency",
+                "useHierarchy": true,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-tags",
+              "title": "Tags"
+            }
+          },
+          {
+            "id": "13b11bb023b2a57c",
+            "type": "leaf",
+            "state": {
+              "type": "all-properties",
+              "state": {
+                "sortOrder": "frequency",
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-archive",
+              "title": "All properties"
+            }
+          },
+          {
+            "id": "6a743d64f5003d40",
+            "type": "leaf",
+            "state": {
+              "type": "outline",
+              "state": {
+                "followCursor": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-list",
+              "title": "Outline"
+            }
+          }
+        ],
+        "currentTab": 3
+      }
+    ],
+    "direction": "horizontal",
+    "width": 200,
+    "collapsed": true
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "switcher:Open quick switcher": false,
+      "graph:Open graph view": false,
+      "canvas:Create new canvas": false,
+      "daily-notes:Open today's daily note": false,
+      "templates:Insert template": false,
+      "command-palette:Open command palette": false,
+      "bases:Create new base": false
+    }
+  },
+  "active": "2176fc7a4f37f1a2",
+  "lastOpenFiles": [
+    "Conversations/2026-01-27-11-43-49.md",
+    "Conversations/2026-01-27-11-39-09.md",
+    "Conversations/2026-01-27-11-10-37.md",
+    "Conversations/2026-01-27-11-05-32.md",
+    "Conversations/2026-01-27-10-57-40.md",
+    "Conversations/2026-01-27-10-55-08.md",
+    "Conversations/2026-01-27-10-52-14.md",
+    "Conversations/2026-01-27-10-48-40.md",
+    "Conversations/2026-01-27-10-39-53.md",
+    "Daily/2026-01-27.md",
+    "Daily/2026-01-26.md",
+    "Conversations/2026-01-26-18-30-16.md",
+    "Conversations/2026-01-27-10-33-36.md",
+    "Conversations/2026-01-27-10-33-19.md",
+    "System/Commands.md",
+    "System"
+  ]
+}

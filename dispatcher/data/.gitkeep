@@ -1,0 +1,3 @@
+# Data directory for persistent storage
+# - chroma/ : ChromaDB vector store
+# - scheduler.db : APScheduler job store
